@@ -1,0 +1,2 @@
+predicted_class,recommendation,notice,Soil_Type,Soil_pH,Soil_Moisture,Organic_Carbon,Electrical_Conductivity,Temperature_C,Humidity,Rainfall_mm,Sunlight_Hours,Wind_Speed_kmh,Crop_Type,Crop_Growth_Stage,Season,Irrigation_Type,Water_Source,Field_Area_hectare,Mulching_Used,Previous_Irrigation_mm,Region
+Low,Soil moisture is sufficient or rainfall compensates. No immediate irrigation required.,Educational decision-support prediction for SC07 Smart Irrigation System.,Loamy,8.04,50.18,0.47,0.81,22.02,63.5,1778.4,8.94,7.75,Maize,Harvest,Rabi,Sprinkler,Rainwater,3.39,No,68.74,West

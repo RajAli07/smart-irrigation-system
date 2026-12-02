@@ -1,0 +1,4 @@
+Validation_Row_Index,True_Label,UI_Export_Prediction,Backend_Reference_Prediction,Soil_Moisture,Rainfall_mm,Crop_Type,UI_Matches_Backend_Inference
+0,Low,Low,Low,50.18,1778.4,Maize,True
+3,Medium,Medium,Medium,52.51,113.17,Rice,True
+57,High,Medium,Medium,20.65,323.54,Cotton,True

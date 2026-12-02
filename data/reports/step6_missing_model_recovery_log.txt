@@ -1,0 +1,4 @@
+[STEP 1 - MISSING MODEL] Temporarily moved models/ann_smart_irrigation.pkl
+[PASS - T07] Caught expected FileNotFoundError: Required model artifact not found at /Users/rajali/Desktop/Smart irrigation system/models/ann_smart_irrigation.pkl
+[STEP 2 - RESTORED MODEL] Restored models/ann_smart_irrigation.pkl
+[PASS - T08] Recovered model inference succeeded -> Predicted Class: Low

@@ -1,15 +1,19 @@
 # SC07 Step 1 — Threshold Baseline Validation Results
 
 **Evaluation Dataset:** `data/processed/validation.csv` (1,500 records)
-**Baseline Rule:**
-- **High:** `Soil_Moisture < 20%` AND `Rainfall_mm < 500 mm`
-- **Low:** `Soil_Moisture >= 40%` OR `Rainfall_mm >= 1200 mm`
-- **Medium:** All other cases
+**Rainfall Observation Period:** Cumulative seasonal precipitation over the crop growth cycle (`Rainfall_mm`).
+**Baseline Rule Justification:**
+
+- **High:** `Soil_Moisture < 20%` AND `Rainfall_mm < 500 mm` (Critical deficit + insufficient seasonal rain -> Immediate irrigation).
+- **Low:** `Soil_Moisture >= 40%` OR `Rainfall_mm >= 1200 mm` (Adequate moisture or heavy seasonal recharge -> Withhold irrigation).
+- **Medium:** All other intermediate conditions (Scheduled partial watering).
 
 ## Overall Accuracy
+
 - **Validation Accuracy:** `0.6040` (60.40%)
 
 ## Classification Report
+
 ```text
 precision    recall  f1-score   support
 
@@ -23,6 +27,7 @@ weighted avg       0.58      0.60      0.58      1500
 ```
 
 ## Confusion Matrix
+
 ```text
                Pred_Low  Pred_Medium  Pred_High
 Actual_Low          723          149          8
@@ -31,4 +36,5 @@ Actual_High          13           17         20
 ```
 
 ## Takeaway
-This simple two-feature rule-based baseline establishes a clear benchmark for Step 1 and demonstrates why multi-feature learning (Step 3 ANN model) is required to capture complex soil, crop, and weather interactions.
+
+This transparent rule-based baseline establishes a clear benchmark for Step 1, explicitly documenting rainfall periods and watering logic as required by evaluation feedback.

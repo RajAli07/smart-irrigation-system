@@ -330,7 +330,7 @@ if submitted:
 
         st.caption(
             "Disclaimer: Educational decision-support prototype (Test Accuracy: 71.27%). "
-            "Always verify with field soil sensors and local agronomic guidelines."
+            "Advisory Limit: Outputs represent qualitative priority categories only—not measured valve-duration commands (minutes) or volumetric water prescriptions (litres). Always verify with calibrated soil sensors and local agronomic guidelines."
         )
     except ValueError as error:
         st.error(f"Input Validation Error: {error}")

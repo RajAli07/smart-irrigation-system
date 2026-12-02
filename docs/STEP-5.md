@@ -3,12 +3,13 @@
 ## Team and project
 
 - **Team Name:** AI Driven Farmers
+- **Approved Team Roster:** Raj Ali (Lead), Sahitya, Swati, Nisha, Aditya Kumar
 - **Project Code & Title:** SC07 · Smart Irrigation System (Soft Computing, Galgotias University)
-- **Branch & Commit:** `step-5-product-v1`
+- **Repository Branch:** `main`
 
 ## User task
 
-Farmers or agricultural field operators use the web interface to input real-time soil properties (pH, moisture, organic carbon, electrical conductivity), weather conditions (rainfall, temperature, humidity, sunlight hours, wind speed), and agronomic metadata (soil type, crop type, growth stage, season, irrigation type, water source, field area, mulching, previous irrigation, region). The application validates inputs and queries the saved ANN model to output an irrigation recommendation (`Low`, `Medium`, `High`) with actionable operational instructions.
+Farmers or agricultural field operators use the web interface to input real-time soil properties (pH, moisture, organic carbon, electrical conductivity), weather conditions (rainfall, temperature, humidity, sunlight hours, wind speed), and agronomic metadata (soil type, crop type, growth stage, season, irrigation type, water source, field area, mulching, previous irrigation, region). The application validates inputs and queries the saved ANN model to output a qualitative irrigation priority category (`Low`, `Medium`, `High`) with advisory guidance.
 
 ## Interface and method
 
@@ -16,7 +17,7 @@ Farmers or agricultural field operators use the web interface to input real-time
 - **Entry File:** `app.py`
 - **Saved Model:** `models/ann_smart_irrigation.pkl` (Multi-class MLP Classifier with StandardScaler pipeline; no training runs on prediction)
 - **Input Schema:** 19 environmental, soil, and agronomic features (8 dataset-synced categorical dropdowns + 11 validated numeric inputs)
-- **Output:** Categorical `Irrigation_Need` prediction label, recommendation text, telemetry metrics, and downloadable CSV report
+- **Output:** Categorical `Irrigation_Need` priority label (`Low`, `Medium`, `High`), qualitative operational advice, telemetry metrics, and downloadable CSV report
 
 ## Run instructions
 
@@ -52,9 +53,10 @@ Farmers or agricultural field operators use the web interface to input real-time
 
 ![SC07 Validation Error](evidence/step5/03_validation_error.png)
 
-## Limitations and responsible use
+## Advisory limits and responsible use
 
-This is an educational capstone prototype. Model outputs do not replace professional agronomist advice, automated soil-sensor hardware control valves, or localized field testing. Real-world agricultural deployment requires live telemetry calibration.
+- **Qualitative Category Only (No Valve-Duration Measurement):** The displayed recommendation (`Low`, `Medium`, or `High` irrigation need) is strictly a high-level decision-support priority derived from classification labels—it is **not** a calibrated volumetric water requirement (litres/mm), timed valve-duration command (minutes), or automated pump control signal.
+- **Educational Scope:** This is an academic soft computing prototype trained on an open agricultural benchmark dataset (`irrigation_prediction.csv`). Real-world farm deployment requires localized soil-moisture sensor calibration, hydraulic flow-rate measurements, and agronomist validation.
 
 ## Team contributions
 

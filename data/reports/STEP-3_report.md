@@ -1,7 +1,7 @@
 # Step 3: Artificial Neural Network (ANN) Model Development & Evaluation
 
 **Project:** SC07 Smart Irrigation System  
-**Lead:** Raj Ali | **Team:** Sahitya, Swati, Nisha  
+**Lead:** Raj Ali | **Team:** Sahitya, Swati, Nisha, Aditya Kumar  
 **Document Version:** 1.1.0 | **Status:** Academic Soft Computing Prototype
 
 ---

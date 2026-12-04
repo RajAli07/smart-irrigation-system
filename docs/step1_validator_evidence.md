@@ -1,7 +1,9 @@
 # SC07 Step 1 — Input Validator & Test Run Evidence
 
 ## 1. Validator Implementation Overview
+
 The input validation logic is housed in `src/predict_irrigation.py` (`validate_inputs` function). It enforces strict pre-inference checks across all 19 soil, weather, and agronomic features:
+
 - **Range Boundaries:** Ensures numeric features fall within documented physical limits (e.g., `Soil_pH`: 0.0 to 14.0, `Soil_Moisture`: 0.0 to 100.0%).
 - **Type Checking:** Detects non-numeric strings in numeric fields.
 - **Missing Field Detection:** Flags required empty fields.
@@ -18,8 +20,9 @@ The input validation logic is housed in `src/predict_irrigation.py` (`validate_i
 | **IR-03 (Missing Field)** | Leaving `Soil_Rainfall` blank | Catch missing parameter and display error | `Rainfall_mm: enter a value.` (Inference withheld) | **PASS** |
 
 ## 3. Rainfall Period & Watering Action Justification
+
 - **Rainfall Observation Period:** Cumulative precipitation recorded over the seasonal crop growth cycle (`Rainfall_mm`, range 0.0–2500.0 mm).
-- **Watering Action Justification:** 
+- **Watering Action Justification:**
   - *High Need (`Soil_Moisture < 20%` AND `Rainfall_mm < 500 mm`):* Indicates severe root-zone moisture deficit combined with insufficient seasonal precipitation, necessitating immediate active irrigation.
   - *Low Need (`Soil_Moisture >= 40%` OR `Rainfall_mm >= 1200 mm`):* Reflects adequate natural moisture retention or heavy seasonal recharge compensating for evapotranspiration, allowing active irrigation to be withheld.
   - *Medium Need:* All other intermediate conditions requiring scheduled partial watering.

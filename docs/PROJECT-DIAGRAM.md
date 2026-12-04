@@ -56,6 +56,8 @@ flowchart TD
   subgraph S6["STEP 6 - Testing and Validation"]
     UT["test_irrigation_predict.py<br/>unittest: IrrigationValidationTests"]
     UIDL["step6_ui_prediction.csv<br/>UI download of normal case"]
+    MUL["step6_multi_ui_reference_comparison.csv<br/>Multi-class UI vs backend parity"]
+    RECLOG["step6_missing_model_recovery_log.txt<br/>Missing & restored command log"]
     CMP6["src/compare_step6_predictions.py<br/>read_prediction, main (math.isclose)"]
     D6["docs/STEP-6.md<br/>Tests, failures, fixes, known limits"]
   end
@@ -108,6 +110,8 @@ flowchart TD
 
   PRED -->|"validate_inputs"| UT
   APP --> UIDL
+  APP --> MUL
+  RECLOG -.-> D6
   REF --> CMP6
   UIDL --> CMP6
   UT -.-> D6
@@ -120,10 +124,10 @@ flowchart TD
   classDef ui fill:#FAECE7,stroke:#993C1D,color:#712B13
   classDef nb fill:#F1EFE8,stroke:#5F5E5A,color:#444441
 
-  class RAW,CLEAN,TRAIN,VAL,TEST,REF,UIDL data
+  class RAW,CLEAN,TRAIN,VAL,TEST,REF,UIDL,MUL data
   class PREP,BASE,TR,CMP,PRED,CHK,CMP6,UT script
   class MODEL,META model
-  class DQ,CON,BVAL,R3,M3,P3,PL3,M4,PP4,CH4,D4,D5,D6,SHOTS report
+  class DQ,CON,BVAL,R3,M3,P3,PL3,M4,PP4,CH4,D4,D5,D6,SHOTS,RECLOG report
   class APP,CFG,USER ui
   class NB1,NB2,NB3 nb
 ```

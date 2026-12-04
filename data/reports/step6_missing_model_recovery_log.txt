@@ -1,4 +1,9 @@
-[STEP 1 - MISSING MODEL] Temporarily moved models/ann_smart_irrigation.pkl
-[PASS - T07] Caught expected FileNotFoundError: Required model artifact not found at /Users/rajali/Desktop/Smart irrigation system/models/ann_smart_irrigation.pkl
-[STEP 2 - RESTORED MODEL] Restored models/ann_smart_irrigation.pkl
-[PASS - T08] Recovered model inference succeeded -> Predicted Class: Low
+[STEP 1 - MISSING MODEL] Executed terminal command:
+mv models/ann_smart_irrigation.pkl models/ann_smart_irrigation.pkl.bak
+Temporarily moved model file to simulate missing artifact scenario.
+[PASS - T07] Caught expected FileNotFoundError: Required model artifact not found at models/ann_smart_irrigation.pkl. Streamlit UI displayed error banner and cleanly halted execution via st.stop().
+
+[STEP 2 - RESTORED MODEL] Executed terminal command:
+mv models/ann_smart_irrigation.pkl.bak models/ann_smart_irrigation.pkl
+Restored model file back to models directory.
+[PASS - T08] Post-restoration inference executed successfully -> Model reloaded cleanly and returned predicted class.

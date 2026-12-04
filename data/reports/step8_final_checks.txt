@@ -1,0 +1,28 @@
+SC07 STEP 8 FINAL VERIFICATION LOG
+Date: 2026-12-04 17:01:37
+Branch: step-8-final-demo
+Checked Commit: a8c3195
+Python Environment: Python 3.14.5
+
+=== 1. UNIT TESTS (test_irrigation_predict) ===
+Exit Code: 0
+test_invalid_ph (test_irrigation_predict.IrrigationValidationTests.test_invalid_ph) ... ok
+test_missing_feature (test_irrigation_predict.IrrigationValidationTests.test_missing_feature) ... ok
+test_moisture_range (test_irrigation_predict.IrrigationValidationTests.test_moisture_range) ... ok
+test_normal_input (test_irrigation_predict.IrrigationValidationTests.test_normal_input) ... ok
+test_ph_boundaries (test_irrigation_predict.IrrigationValidationTests.test_ph_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+
+
+=== 2. MULTI-CLASS UI PARITY & RECOVERY CHECK ===
+Exit Code: 0
+--- UPDATED SAVED MULTI-ROW COMPARISON ---
+ Validation_Row_Index True_Label UI_Export_Prediction Backend_Reference_Prediction  Soil_Moisture  Rainfall_mm Crop_Type  UI_Matches_Backend_Inference
+                    0        Low                  Low                          Low          50.18      1778.40     Maize                          True
+                    3     Medium               Medium                       Medium          52.51       113.17      Rice                          True
+                   57       High               Medium                       Medium          20.65       323.54    Cotton                          True
+
